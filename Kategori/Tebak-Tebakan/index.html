@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Tebak-Tebakan Cinta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="back-pill" href="../index.html">&larr; Koleksi</a>
+  <main class="shell">
+    <header class="top">
+      <span class="pill">Kuis Ringan untuk <span data-partner>Kamu</span></span>
+      <h1>Tebak-Tebakan Versi Bucin</h1>
+      <p>Ada 7 pertanyaan ringan. Jawab sesuai instingmu, tidak ada nilai merah di sini.</p>
+    </header>
+
+    <section class="quiz-card" id="quizCard">
+      <div class="meta">
+        <span id="qStep">Pertanyaan 1 / 7</span>
+        <span id="qScore">Skor: 0</span>
+      </div>
+      <div class="bar"><span id="barFill"></span></div>
+      <h2 id="qText"></h2>
+      <div class="options" id="optionsWrap"></div>
+      <p class="comment" id="commentBox" aria-live="polite"></p>
+      <button type="button" class="next-btn" id="nextQBtn" hidden>Lanjut</button>
+    </section>
+
+    <section class="result-card" id="resultCard" hidden>
+      <div class="trophy" aria-hidden="true">🏆</div>
+      <h2 id="resultHeading"></h2>
+      <p id="resultText"></p>
+      <div class="res-actions">
+        <button type="button" class="next-btn" id="retryBtn">Main Ulang</button>
+        <a class="wa-btn" id="waScoreBtn" target="_blank" rel="noopener noreferrer">Kirim Skormu ke WhatsApp</a>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
