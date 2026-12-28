@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ucapan Pagi — Penyemangat Harian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="back-pill" href="../index.html">&larr; Koleksi</a>
+  <main class="wrap">
+    <section class="sun-card">
+      <div class="sun-orb" id="timeIcon" aria-hidden="true">☀️</div>
+      <p class="clock" id="liveClock">--:--</p>
+      <h1 id="greetingTitle">Selamat pagi, <span data-partner>Kamu</span></h1>
+      <p class="msg" id="dailyMessage">Memuat pesan penyemangat...</p>
+      <button type="button" class="btn-sun" id="shuffleMsgBtn">Acak Semangat Lain</button>
+    </section>
+
+    <section class="checklist-card" aria-label="Pengingat kecil hari ini">
+      <h2>Checklist Perhatian dari <span data-sender>Aku</span></h2>
+      <p class="sub">Centang pelan-pelan sepanjang hari. Tidak ada yang boleh terlewat.</p>
+      <ul class="todo-list" id="todoList"></ul>
+      <div class="progress-wrap">
+        <div class="progress-bar"><span id="progressFill"></span></div>
+        <p class="progress-text" id="progressText">0 dari 5 selesai</p>
+      </div>
+    </section>
+
+    <div class="cta-row">
+      <a class="btn-wa" id="waMorningBtn" data-wa-link data-wa-msg="Selamat pagi! Makasih pengingat hariannya.">Kirim Balasan ke WhatsApp</a>
+    </div>
+  </main>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
