@@ -1,4 +1,4 @@
-import { loadConfig, saveConfig, hydratePersonalization } from "../shared/personalize.js";
+import { loadConfig, saveConfig, hydratePersonalization } from "../../shared/personalize.js";
 
 let cfg = loadConfig();
 hydratePersonalization(cfg);

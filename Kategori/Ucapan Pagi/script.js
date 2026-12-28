@@ -1,4 +1,4 @@
-import { loadConfig, hydratePersonalization, spawnBurst } from "../shared/personalize.js";
+import { loadConfig, hydratePersonalization, spawnBurst } from "../../shared/personalize.js";
 
 const cfg = loadConfig();
 hydratePersonalization(cfg);

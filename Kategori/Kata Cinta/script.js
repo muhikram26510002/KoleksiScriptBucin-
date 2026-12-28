@@ -1,4 +1,4 @@
-import { loadConfig, hydratePersonalization, spawnBurst } from "../shared/personalize.js";
+import { loadConfig, hydratePersonalization, spawnBurst } from "../../shared/personalize.js";
 
 const QUOTES = [
   { mood: "tenang", text: "Di antara hari yang bising, bicara lima menit denganmu sering cukup buat membuat kepalaku pelan lagi." },

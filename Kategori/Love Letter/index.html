@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Love Letter — Surat Berstempel Lilin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="back-pill" href="../../index.html">&larr; Koleksi</a>
+  <main class="desk">
+    <section class="sealed-view" id="sealedView">
+      <p class="stamp-note">Tertulis khusus untuk <strong data-partner>Kamu</strong></p>
+      <div class="envelope-cover">
+        <button type="button" class="wax-seal" id="openSealBtn" aria-label="Pecahkan segel lilin untuk membuka surat">
+          <span>❤</span>
+        </button>
+      </div>
+      <p class="hint">Ketuk segel lilin merah untuk membuka surat</p>
+    </section>
+
+    <article class="letter-sheet" id="letterSheet" hidden>
+      <header class="letter-head">
+        <span id="letterDate"></span>
+        <h1>Untuk <span data-partner>Kamu</span>,</h1>
+      </header>
+      <div class="letter-body" id="letterBody" aria-live="polite"></div>
+      <div class="letter-actions">
+        <button type="button" class="btn-soft" id="skipTypeBtn">Tampilkan Semua</button>
+        <button type="button" class="btn-soft" id="resealBtn">Lipat Surat</button>
+        <a class="btn-wa" data-wa-link data-wa-msg="Aku baru selesai baca suratmu di Love Letter. Terima kasih banyak ya.">Balas Surat di WhatsApp</a>
+      </div>
+    </article>
+  </main>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
