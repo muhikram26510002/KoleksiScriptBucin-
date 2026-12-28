@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Album Kenangan — Galeri Polaroid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="back-pill" href="../index.html">&larr; Koleksi</a>
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">Galeri Kecil <span data-sender>Aku</span> &amp; <span data-partner>Kamu</span></p>
+      <h1>Album Kenangan Polaroid</h1>
+      <p>Ketuk foto untuk memperbesar. Kamu juga bisa menambahkan foto langsung dari galeri HP (tersimpan di browser perangkatmu).</p>
+    </header>
+
+    <section class="upload-card" aria-label="Tambah foto kenangan">
+      <form id="photoForm">
+        <input type="file" id="photoFile" accept="image/*" required />
+        <input type="text" id="photoTitle" placeholder="Judul momen (mis: Makan bakso sore)" required />
+        <input type="text" id="photoCaption" placeholder="Cerita singkat di balik foto ini" />
+        <button type="submit">Tambah ke Album</button>
+      </form>
+    </section>
+
+    <section class="polaroid-grid" id="polaroidGrid" aria-label="Daftar foto kenangan"></section>
+
+    <footer class="foot">
+      <a class="wa-btn" data-wa-link data-wa-msg="Aku baru buka Album Kenangan kita. Yuk tambah foto bareng lagi!">Ajak Foto Bareng di WhatsApp</a>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+    <div class="lightbox-inner">
+      <button type="button" class="close-lb" id="closeLightbox" aria-label="Tutup">&times;</button>
+      <div id="lbVisual"></div>
+      <h3 id="lbTitle"></h3>
+      <p id="lbCaption"></p>
+    </div>
+  </div>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
