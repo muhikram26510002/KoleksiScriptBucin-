@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Surprise Box — Pilih Kotak Kado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="back-pill" href="../index.html">&larr; Koleksi</a>
+  <main class="shell">
+    <header class="hero">
+      <span class="tag">Hadiah Kecil untuk <span data-partner>Kamu</span></span>
+      <h1>Buka Kotak Kado Rahasia</h1>
+      <p>Ada empat voucher ringan di dalam sini. Ketuk satu per satu untuk melihat isinya, lalu klaim lewat WhatsApp.</p>
+    </header>
+
+    <section class="gift-grid" id="giftGrid" aria-label="Pilihan kotak kado"></section>
+
+    <section class="voucher-panel" id="voucherPanel" hidden aria-live="polite">
+      <p class="voucher-label">Voucher Terbuka</p>
+      <h2 id="voucherTitle"></h2>
+      <p id="voucherDesc"></p>
+      <a class="claim-btn" id="claimBtn" target="_blank" rel="noopener noreferrer">Klaim Voucher via WhatsApp</a>
+    </section>
+
+    <div class="bottom-actions">
+      <button type="button" class="reset-btn" id="resetGiftsBtn">Tutup Semua Kotak</button>
+    </div>
+  </main>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
