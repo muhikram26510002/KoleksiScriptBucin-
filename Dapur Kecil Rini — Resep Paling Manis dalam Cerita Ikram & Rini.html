@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff6ec" />
+  <meta name="description" content="Dapur Kecil Rini — buku resep kecil dan hadiah digital personal dari Muh Ikram untuk Marini Nur Fitriana." />
+  <title>Dapur Kecil Rini — Resep Paling Manis dalam Cerita Ikram &amp; Rini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ================================================================
+       DAPUR KECIL RINI — TEMA VISUAL
+       Cream/vanilla, blush pink, rose, sage green, caramel, warm brown
+       ================================================================ */
+    :root {
+      --vanilla: #fffaf3;
+      --cream: #f8efe3;
+      --blush: #fce4e7;
+      --blush-deep: #f4c6cd;
+      --rose: #c75c74;
+      --rose-dark: #9f3e55;
+      --sage: #5b775e;
+      --sage-soft: #e7f0e6;
+      --caramel: #b97d4b;
+      --caramel-soft: #f5e6d3;
+      --brown: #442e25;
+      --brown-soft: #75584a;
+      --glass: rgba(255, 252, 247, 0.82);
+      --border: rgba(185, 125, 75, 0.2);
+      --shadow-card: 0 18px 44px rgba(105, 63, 44, 0.1);
+      --shadow-soft: 0 10px 24px rgba(199, 92, 116, 0.16);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-hand: "Caveat", "Segoe Script", cursive, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      color: var(--brown);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(252, 228, 231, 0.78) 0%, transparent 42%),
+        radial-gradient(circle at 92% 16%, rgba(231, 240, 230, 0.82) 0%, transparent 42%),
+        radial-gradient(circle at 82% 84%, rgba(245, 230, 211, 0.85) 0%, transparent 46%),
+        radial-gradient(circle at 14% 88%, rgba(252, 228, 231, 0.65) 0%, transparent 44%),
+        linear-gradient(160deg, var(--vanilla) 0%, var(--cream) 52%, #fff5f0 100%);
+      background-attachment: fixed;
+      line-height: 1.68;
+      overflow-x: hidden;
+    }
+
+    /* Lapisan animasi halus di belakang konten */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .sparkle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, rgba(255, 236, 214, 0.72) 55%, transparent 100%);
+      animation: twinkle var(--dur, 4.2s) ease-in-out var(--delay, 0s) infinite;
+      opacity: 0;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.1; transform: scale(0.75); }
+      50% { opacity: 0.85; transform: scale(1.2); }
+    }
+
+    .floating-item {
+      position: absolute;
+      bottom: -36px;
+      font-size: var(--size, 16px);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: driftUp var(--dur, 14s) linear var(--delay, 0s) infinite;
+      user-select: none;
+    }
+
+    @keyframes driftUp {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: var(--alpha, 0.42); }
+      85% { opacity: var(--alpha, 0.34); }
+      100% { transform: translate3d(var(--drift, 24px), -108vh, 0) rotate(var(--rot, 24deg)); opacity: 0; }
+    }
+
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 18px;
+      will-change: transform, opacity;
+      animation: burstFly 860ms cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+    }
+
+    @keyframes burstFly {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(var(--tr)) scale(1.18); opacity: 0; }
+    }
+
+    /* Tombol utilitas mengambang */
+    .music-toggle {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: 14px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      min-height: 40px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 252, 247, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--brown);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(105, 63, 44, 0.12);
+      transition: opacity 0.25s ease, transform 0.2s ease;
+    }
+
+    .music-toggle.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .eq-bars span {
+      display: block;
+      width: 3px;
+      height: 5px;
+      border-radius: 2px;
+      background: var(--rose);
+    }
+
+    .music-toggle.playing .eq-bars span:nth-child(1) { animation: eq 0.78s ease-in-out infinite alternate; }
+    .music-toggle.playing .eq-bars span:nth-child(2) { animation: eq 0.62s ease-in-out 0.12s infinite alternate; }
+    .music-toggle.playing .eq-bars span:nth-child(3) { animation: eq 0.86s ease-in-out 0.25s infinite alternate; }
+
+    @keyframes eq {
+      from { height: 4px; }
+      to { height: 12px; }
+    }
+
+    .back-top-btn {
+      position: fixed;
+      right: 14px;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      z-index: 55;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      background: rgba(255, 252, 247, 0.9);
+      color: var(--rose-dark);
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(105, 63, 44, 0.14);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .back-top-btn.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* ================================================================
+       A. HALAMAN PEMBUKA
+       ================================================================ */
+    .opening-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(252, 228, 231, 0.88) 0%, transparent 46%),
+        radial-gradient(circle at 82% 18%, rgba(231, 240, 230, 0.86) 0%, transparent 44%),
+        radial-gradient(circle at 50% 90%, rgba(245, 230, 211, 0.9) 0%, transparent 50%),
+        linear-gradient(160deg, #fffaf3 0%, #f9ede1 100%);
+      transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s ease;
+    }
+
+    .opening-screen.is-leaving {
+      opacity: 0;
+      transform: scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .opening-card {
+      width: min(100%, 490px);
+      padding: 40px 26px 36px;
+      border-radius: 34px;
+      text-align: center;
+      background: rgba(255, 253, 249, 0.86);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 28px 60px rgba(105, 63, 44, 0.16);
+      animation: liftIn 0.75s cubic-bezier(0.18, 0.89, 0.32, 1.12) both;
+    }
+
+    @keyframes liftIn {
+      from { opacity: 0; transform: translateY(22px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .opening-emblem {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 14px;
+      display: block;
+    }
+
+    .opening-kicker {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 15px;
+      border-radius: var(--radius-pill);
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .opening-title {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 6vw, 2.3rem);
+      line-height: 1.22;
+      color: var(--brown);
+    }
+
+    .opening-desc {
+      margin: 0 auto 26px;
+      max-width: 40ch;
+      font-size: 0.99rem;
+      color: var(--brown-soft);
+    }
+
+    /* Tombol Umum */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-rose {
+      color: #fffdf9;
+      background: linear-gradient(135deg, #d76b82 0%, #b94e67 100%);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-rose:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(185, 78, 103, 0.3);
+    }
+
+    .btn-sage {
+      color: var(--sage);
+      background: var(--sage-soft);
+      border: 1px solid rgba(91, 119, 94, 0.28);
+    }
+
+    .btn-sage:hover {
+      transform: translateY(-1px);
+      background: #dae8d8;
+    }
+
+    .btn-cream {
+      color: var(--brown);
+      background: #fffdf9;
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-cream:hover {
+      transform: translateY(-1px);
+      background: var(--caramel-soft);
+    }
+
+    .btn-wa {
+      color: #ffffff;
+      background: linear-gradient(135deg, #25d366 0%, #1c9e4c 100%);
+      box-shadow: 0 12px 26px rgba(28, 158, 76, 0.28);
+      text-decoration: none;
+    }
+
+    .btn-wa:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(28, 158, 76, 0.35);
+    }
+
+    /* ================================================================
+       LAYOUT UTAMA
+       ================================================================ */
+    .main-shell {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 820px);
+      margin: 0 auto;
+      padding: 68px 18px 88px;
+      opacity: 1;
+      transition: opacity 0.65s ease;
+    }
+
+    .main-shell.is-waiting {
+      opacity: 0;
+    }
+
+    /* B. Sampul Buku Resep */
+    .hero-cover {
+      position: relative;
+      padding: 36px 24px 32px;
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(155deg, rgba(255, 253, 249, 0.94) 0%, rgba(252, 228, 231, 0.52) 60%, rgba(231, 240, 230, 0.58) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-illustration {
+      width: 120px;
+      height: 100px;
+      margin: 0 auto 10px;
+      display: block;
+    }
+
+    .hero-edition {
+      display: inline-block;
+      margin-bottom: 8px;
+      font-family: var(--font-hand);
+      font-size: 1.5rem;
+      color: var(--caramel);
+    }
+
+    .hero-title {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: clamp(2.05rem, 7vw, 3.05rem);
+      letter-spacing: 0.02em;
+      line-height: 1.12;
+      color: var(--brown);
+    }
+
+    .hero-subtitle {
+      margin: 0 auto 16px;
+      max-width: 52ch;
+      font-size: clamp(0.98rem, 3.4vw, 1.08rem);
+      color: var(--brown-soft);
+    }
+
+    .hero-greeting {
+      display: inline-block;
+      margin: 4px auto 22px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px dashed rgba(199, 92, 116, 0.38);
+      font-family: var(--font-hand);
+      font-size: 1.48rem;
+      line-height: 1.28;
+      color: var(--rose-dark);
+    }
+
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chapter-nav a {
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      color: var(--brown);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .chapter-nav a:hover {
+      transform: translateY(-2px);
+      background: var(--blush);
+      color: var(--rose-dark);
+    }
+
+    /* Kartu Bab / Section */
+    .chapter {
+      margin-top: 28px;
+      padding: 28px 22px;
+      border-radius: var(--radius-xl);
+      background: var(--glass);
+      border: 1.5px solid rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+
+    .chapter-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--caramel-soft);
+      color: var(--caramel);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .chapter-eyebrow.sage { background: var(--sage-soft); color: var(--sage); }
+    .chapter-eyebrow.rose { background: var(--blush); color: var(--rose-dark); }
+
+    .chapter h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.42rem, 5vw, 1.9rem);
+      line-height: 1.24;
+      color: var(--brown);
+    }
+
+    .chapter-lead {
+      margin: 0 0 20px;
+      font-size: 0.95rem;
+      color: var(--brown-soft);
+    }
+
+    /* ================================================================
+       C. RESEP CINTA KHUSUS RINI
+       ================================================================ */
+    .recipe-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 680px) {
+      .recipe-layout {
+        grid-template-columns: 1.02fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .recipe-box {
+      padding: 20px 18px;
+      border-radius: var(--radius-lg);
+      background: #fffdf9;
+      border: 1px solid var(--border);
+    }
+
+    .recipe-box h3 {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--caramel);
+    }
+
+    .ingredient-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 9px;
+    }
+
+    .ingredient-list label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--vanilla);
+      border: 1px solid rgba(185, 125, 75, 0.16);
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, opacity 0.18s ease;
+    }
+
+    .ingredient-list input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--sage);
+      flex-shrink: 0;
+    }
+
+    .ingredient-list label.checked {
+      background: var(--sage-soft);
+      text-decoration: line-through;
+      opacity: 0.78;
+    }
+
+    .recipe-status {
+      margin: 12px 0 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--sage);
+    }
+
+    .step-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: var(--brown);
+    }
+
+    .recipe-closing {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--blush);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.97rem;
+      color: var(--rose-dark);
+    }
+
+    /* ================================================================
+       D. KOLEKSI KATA-KATA ROMANTIS (64 PESAN)
+       ================================================================ */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: #fffdf9;
+      color: var(--brown-soft);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip.active {
+      background: var(--rose);
+      color: #fff;
+      border-color: var(--rose);
+    }
+
+    .quote-stage {
+      min-height: 175px;
+      padding: 26px 22px;
+      margin-bottom: 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(150deg, #fffdf9 0%, #fff2f4 60%, #f4f7f2 100%);
+      border: 1px solid rgba(199, 92, 116, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .quote-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--rose-dark);
+    }
+
+    .quote-badge {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--blush);
+    }
+
+    .quote-body {
+      margin: 0;
+      max-width: 52ch;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.08rem, 3.8vw, 1.28rem);
+      line-height: 1.56;
+      color: var(--brown);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .quote-body.swapping {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* ================================================================
+       E. GALERI PENGHARGAAN CHEF RINI
+       ================================================================ */
+    .award-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 580px) {
+      .award-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .award-card {
+      padding: 20px 18px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: #fffdf9;
+      text-align: left;
+      width: 100%;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .award-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(105, 63, 44, 0.08);
+    }
+
+    .award-card.open {
+      background: linear-gradient(145deg, #fff5f6, #f2f7f1);
+      border-color: rgba(91, 119, 94, 0.35);
+    }
+
+    .award-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .award-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--caramel-soft);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .award-card h3 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .award-hint {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.78rem;
+      color: var(--sage);
+      font-weight: 700;
+    }
+
+    .award-note {
+      display: none;
+      margin: 12px 0 0;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.91rem;
+      color: var(--brown-soft);
+    }
+
+    .award-card.open .award-note {
+      display: block;
+    }
+
+    /* ================================================================
+       F. MODE JAHIL (12 KARTU)
+       ================================================================ */
+    .tease-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .tease-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .tease-card.featured {
+        grid-column: span 2;
+      }
+    }
+
+    .tease-card {
+      padding: 17px 17px 15px;
+      border-radius: var(--radius-lg);
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tease-card.revealed {
+      background: linear-gradient(150deg, #fff2f4, #fdf7ef);
+      border-color: rgba(199, 92, 116, 0.35);
+    }
+
+    .tease-q {
+      margin: 0;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .tease-a {
+      display: none;
+      margin: 0;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 0.91rem;
+      color: var(--brown);
+      animation: popSoft 0.3s ease both;
+    }
+
+    .tease-card.revealed .tease-a {
+      display: block;
+    }
+
+    @keyframes popSoft {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tease-toggle {
+      align-self: flex-start;
+      min-height: 38px;
+      padding: 7px 14px;
+      font-size: 0.83rem;
+    }
+
+    /* ================================================================
+       G. SURAT CINTA DALAM AMPLOP
+       ================================================================ */
+    .envelope-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .envelope-btn {
+      position: relative;
+      width: min(100%, 310px);
+      height: 196px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      perspective: 900px;
+      transition: transform 0.22s ease;
+    }
+
+    .envelope-btn:hover { transform: translateY(-3px); }
+
+    .env-base {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(155deg, #f3dfd0 0%, #e7c8b8 100%);
+      box-shadow: 0 18px 36px rgba(105, 63, 44, 0.2);
+      overflow: hidden;
+    }
+
+    .env-base::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #edd2c3;
+      clip-path: polygon(0 0, 50% 54%, 0 100%);
+    }
+
+    .env-base::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #e4c1b0;
+      clip-path: polygon(100% 0, 50% 54%, 100% 100%);
+    }
+
+    .env-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #f4dfd1, #e5c2b1);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      z-index: 2;
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: linear-gradient(180deg, #f8e8dc, #e9cbb9);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.55s cubic-bezier(0.3, 0.9, 0.3, 1);
+      z-index: 4;
+      border-radius: 16px 16px 0 0;
+    }
+
+    .env-seal {
+      position: absolute;
+      top: 49%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #cf5c72, #9b374c);
+      color: #fff5f5;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      z-index: 5;
+      box-shadow: 0 8px 18px rgba(130, 38, 56, 0.36);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .envelope-btn.open .env-flap {
+      transform: rotateX(165deg);
+      z-index: 1;
+    }
+
+    .envelope-btn.open .env-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.45);
+    }
+
+    .env-caption {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--rose-dark);
+    }
+
+    .letter-paper {
+      display: none;
+      width: 100%;
+      padding: 30px 24px;
+      border-radius: 18px;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          #fffdf8 0px,
+          #fffdf8 31px,
+          rgba(185, 125, 75, 0.11) 32px
+        );
+      border: 1px solid rgba(185, 125, 75, 0.28);
+      box-shadow: 0 18px 40px rgba(105, 63, 44, 0.12);
+      animation: liftIn 0.45s ease both;
+    }
+
+    .letter-paper.open {
+      display: block;
+    }
+
+    .letter-to {
+      margin: 0 0 14px;
+      font-family: var(--font-hand);
+      font-size: 1.75rem;
+      color: var(--rose-dark);
+    }
+
+    .letter-sub {
+      display: block;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--caramel);
+      font-weight: 600;
+    }
+
+    .letter-paper p {
+      margin: 0 0 14px;
+      font-size: 0.98rem;
+      line-height: 1.78;
+    }
+
+    .letter-sign {
+      margin: 18px 0 0;
+      font-family: var(--font-hand);
+      font-size: 1.65rem;
+      color: var(--rose-dark);
+    }
+
+    /* ================================================================
+       H. PERJALANAN HUBUNGAN KITA (ASIA/MAKASSAR)
+       ================================================================ */
+    .journey-head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .couple-pill {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--blush);
+      color: var(--rose-dark);
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 560px) {
+      .counter-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .time-tile {
+      padding: 18px 12px;
+      border-radius: var(--radius-lg);
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .time-tile span {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 6vw, 2.35rem);
+      line-height: 1.1;
+      color: var(--rose-dark);
+    }
+
+    .time-tile small {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--brown-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .journey-note {
+      margin: 0;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--brown-soft);
+      font-size: 0.98rem;
+    }
+
+    .tz-meta {
+      margin: 10px 0 0;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--sage);
+      font-weight: 700;
+    }
+
+    /* ================================================================
+       I. MINI GAME
+       ================================================================ */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--sage);
+      margin-bottom: 8px;
+    }
+
+    .quiz-progress {
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--sage-soft);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .quiz-progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--sage), var(--rose));
+      transition: width 0.25s ease;
+    }
+
+    .quiz-q {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.38;
+    }
+
+    .quiz-opts {
+      display: grid;
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #fffdf9;
+      color: var(--brown);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--blush);
+      border-color: var(--rose);
+    }
+
+    .quiz-opt.chosen {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: #2f4732;
+    }
+
+    .quiz-reply {
+      margin: 14px 0 0;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: var(--caramel-soft);
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--brown);
+    }
+
+    .quiz-reply[hidden],
+    .quiz-next[hidden],
+    .quiz-done[hidden] {
+      display: none;
+    }
+
+    .quiz-next {
+      margin-top: 14px;
+    }
+
+    .quiz-done {
+      text-align: center;
+      padding: 16px 8px 4px;
+    }
+
+    .quiz-done h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--rose-dark);
+    }
+
+    /* ================================================================
+       J. TOMBOL KEJUTAN (22 PESAN)
+       ================================================================ */
+    .surprise-wrap {
+      text-align: center;
+    }
+
+    .surprise-card {
+      margin: 18px auto 0;
+      max-width: 500px;
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      background: #fffdf9;
+      border: 1.5px dashed rgba(199, 92, 116, 0.45);
+      box-shadow: 0 12px 28px rgba(105, 63, 44, 0.08);
+      animation: popSoft 0.3s ease both;
+    }
+
+    .surprise-card[hidden] {
+      display: none;
+    }
+
+    .surprise-card p {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .surprise-card small {
+      color: var(--sage);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    /* ================================================================
+       K. PENUTUP & WHATSAPP
+       ================================================================ */
+    .closing-chapter {
+      text-align: center;
+      background: linear-gradient(155deg, rgba(252, 228, 231, 0.72), rgba(255, 250, 243, 0.94), rgba(231, 240, 230, 0.72));
+    }
+
+    .closing-heart {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 3.1rem;
+      animation: pulseSoft 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .closing-chapter p {
+      margin: 0 auto 14px;
+      max-width: 56ch;
+      font-size: 0.99rem;
+      color: var(--brown-soft);
+    }
+
+    .closing-sign {
+      margin: 18px auto 24px;
+      font-family: var(--font-hand);
+      font-size: 1.75rem;
+      color: var(--rose-dark);
+    }
+
+    .closing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .site-footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--brown-soft);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+
+  <button type="button" class="music-toggle hidden" id="musicToggle" aria-label="Nyalakan atau matikan musik latar">
+    <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span id="musicLabel">Musik: On</span>
+  </button>
+
+  <button type="button" class="back-top-btn" id="backTopBtn" aria-label="Kembali ke atas">&uarr;</button>
+
+  <!-- A. HALAMAN PEMBUKA -->
+  <section class="opening-screen" id="openingScreen" aria-label="Halaman pembuka">
+    <div class="opening-card">
+      <svg class="opening-emblem" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="#FCE4E7" />
+        <path d="M29 52C29 41 37 33 48 33H52C63 33 71 41 71 52V56C71 67 62 74 50 74C38 74 29 67 29 56V52Z" fill="#FFFDF9" stroke="#B97D4B" stroke-width="2.5"/>
+        <path d="M36 36C34 27 42 20 50 25C58 20 66 27 64 36" fill="#FFFDF9" stroke="#B97D4B" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M50 61C50 61 41 55.2 41 49.5C41 46.2 43.6 44 46.2 44C48 44 49.3 45 50 46.4C50.7 45 52 44 53.8 44C56.4 44 59 46.2 59 49.5C59 55.2 50 61 50 61Z" fill="#C75C74"/>
+      </svg>
+      <span class="opening-kicker">Hadiah Digital Personal</span>
+      <h1 class="opening-title">HALO, CHEF RINI! 👩‍🍳❤️</h1>
+      <p class="opening-desc">
+        Selamat datang di dapur kecil yang bukan cuma menyimpan resep makanan, tetapi juga menyimpan banyak alasan kenapa seseorang begitu menyayangimu.
+      </p>
+      <button type="button" class="btn btn-rose" id="enterBtn">
+        BUKA HADIAH KECIL DARI IKRAM ❤️
+      </button>
+    </div>
+  </section>
+
+  <!-- HALAMAN UTAMA -->
+  <main class="main-shell is-waiting" id="mainShell">
+    <!-- B. SAMPUL UTAMA -->
+    <header class="hero-cover" id="beranda">
+      <svg class="hero-illustration" viewBox="0 0 140 100" fill="none" aria-hidden="true">
+        <ellipse cx="70" cy="84" rx="52" ry="9" fill="#E7F0E6" />
+        <path d="M32 62H108L102 79H38L32 62Z" fill="#F5E6D3" stroke="#B97D4B" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M36 62C36 46 50 38 70 38C90 38 104 46 104 62" fill="#FFFDF9" stroke="#B97D4B" stroke-width="2.5"/>
+        <path d="M40 53C46 58 54 58 60 53C66 58 74 58 80 53C86 58 94 58 100 53" stroke="#C75C74" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M70 36C70 36 61 29.8 61 23.6C61 20.1 63.7 17.8 66.5 17.8C68.2 17.8 69.4 18.8 70 20.2C70.6 18.8 71.8 17.8 73.5 17.8C76.3 17.8 79 20.1 79 23.6C79 29.8 70 36 70 36Z" fill="#C75C74"/>
+        <path d="M22 44C26 39 30 39 34 44" stroke="#5B775E" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M106 42C110 37 114 37 118 42" stroke="#5B775E" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span class="hero-edition">Resep Paling Manis dalam Cerita Ikram &amp; Rini</span>
+      <h1 class="hero-title">DAPUR KECIL RINI</h1>
+      <p class="hero-subtitle">
+        Di dunia yang penuh dengan banyak rasa, kamu adalah salah satu hal paling manis yang pernah hadir dalam hidupku.
+      </p>
+      <p class="hero-greeting">Hai, Rini! Hari ini sudah masak apa, Chef kesayanganku?</p>
+
+      <nav class="chapter-nav" aria-label="Navigasi bagian">
+        <a href="#resep-cinta">Resep Cinta</a>
+        <a href="#kata-manis">64 Pesan</a>
+        <a href="#chef-favorit">Penghargaan</a>
+        <a href="#mode-jahil">Mode Jahil</a>
+        <a href="#surat-cinta">Surat</a>
+        <a href="#perjalanan">Perjalanan</a>
+        <a href="#mini-game">Mini Game</a>
+        <a href="#kejutan">Kejutan</a>
+      </nav>
+    </header>
+
+    <!-- C. RESEP CINTA KHUSUS RINI -->
+    <section class="chapter" id="resep-cinta">
+      <span class="chapter-eyebrow sage">Bab 1 &bull; Buku Resep</span>
+      <h2>Resep Spesial: Cara Membuat Dua Hati Tetap Bahagia.</h2>
+      <p class="chapter-lead">Centang satu per satu bahannya sambil dibaca. Tidak perlu takaran presisi ala laboratorium; yang penting dibuat dengan niat yang tulus.</p>
+
+      <div class="recipe-layout">
+        <div class="recipe-box">
+          <h3>Bahan-Bahan</h3>
+          <ul class="ingredient-list" id="ingredientList">
+            <li><label><input type="checkbox" /> <span>2 sendok makan perhatian.</span></label></li>
+            <li><label><input type="checkbox" /> <span>3 genggam kesabaran.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Kejujuran secukupnya.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Kepercayaan tanpa batas.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Humor agar tidak mudah bosan.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Satu porsi saling memahami.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Kasih sayang yang terus dirawat.</span></label></li>
+          </ul>
+          <p class="recipe-status" id="recipeStatus">0 dari 7 bahan sudah disiapkan.</p>
+        </div>
+
+        <div class="recipe-box">
+          <h3>Langkah Memasak</h3>
+          <ol class="step-list">
+            <li>Campurkan perhatian dan kejujuran. Aduk perlahan dengan kesabaran. Jangan lupa tambahkan humor supaya hubungan tidak terasa hambar.</li>
+            <li>Jika suasana mulai panas karena salah paham, kecilkan apinya sebentar. Dengarkan dulu sebelum menanggapi, lalu aduk kembali sampai tenang.</li>
+            <li>Masukkan kepercayaan tanpa batas, lalu beri ruang agar kedua orang di dalamnya tetap bisa tumbuh dengan hal yang mereka sukai.</li>
+            <li>Sajikan hangat setiap hari, meski kadang hanya lewat pesan singkat atau tanya sederhana apakah sudah makan.</li>
+          </ol>
+          <p class="recipe-closing">
+            Hasil akhirnya bukan hubungan yang selalu sempurna, tetapi dua orang yang terus mau belajar menjaga satu sama lain.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. KOLEKSI KATA-KATA ROMANTIS (64 PESAN) -->
+    <section class="chapter" id="kata-manis">
+      <span class="chapter-eyebrow rose">Bab 2 &bull; Stok Kata</span>
+      <h2>Catatan Manis dari Ikram</h2>
+      <p class="chapter-lead">Ada 64 pesan berbeda yang bisa kamu acak sesuai suasana hati. Tenang, pesan yang baru keluar tidak akan langsung berulang.</p>
+
+      <div class="filter-row" id="categoryFilters" role="group" aria-label="Filter kategori pesan"></div>
+
+      <div class="quote-stage" aria-live="polite">
+        <div class="quote-meta">
+          <span class="quote-badge" id="quoteBadge">Memasak</span>
+          <span id="quoteCounter">1 / 64</span>
+        </div>
+        <p class="quote-body" id="quoteBody"></p>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-rose" id="nextQuoteBtn">Pesan Berikutnya ✨</button>
+        <button type="button" class="btn btn-sage" id="copyQuoteBtn">Salin Pesan</button>
+      </div>
+    </section>
+
+    <!-- E. GALERI PENGHARGAAN UNTUK CHEF RINI -->
+    <section class="chapter" id="chef-favorit">
+      <span class="chapter-eyebrow">Bab 3 &bull; Apresiasi</span>
+      <h2>Untuk Chef Favoritku.</h2>
+      <p class="chapter-lead">
+        Aku suka melihat seseorang melakukan hal yang disukainya. Jadi, jangan pernah berhenti mengembangkan kemampuanmu, Rini. Aku senang melihat kamu punya sesuatu yang membuatmu bersemangat.
+      </p>
+
+      <div class="award-grid" id="awardGrid"></div>
+    </section>
+
+    <!-- F. MODE JAHIL (12 KARTU) -->
+    <section class="chapter" id="mode-jahil">
+      <span class="chapter-eyebrow rose">Bab 4 &bull; Mode Jahil</span>
+      <h2>Rini Menyebalkan, Tapi Disayang</h2>
+      <p class="chapter-lead">Sebelum kamu membela diri, silakan buka dulu 12 laporan kecil ini satu per satu.</p>
+      <div class="tease-grid" id="teaseGrid"></div>
+    </section>
+
+    <!-- G. SURAT CINTA DALAM AMPLOP -->
+    <section class="chapter" id="surat-cinta">
+      <span class="chapter-eyebrow">Bab 5 &bull; Surat Pribadi</span>
+      <h2>Satu Surat yang Disimpan Baik-Baik</h2>
+      <p class="chapter-lead">Ketuk segel pada amplop untuk membuka surat yang aku tulis khusus buatmu.</p>
+
+      <div class="envelope-zone">
+        <button type="button" class="envelope-btn" id="envelopeBtn" aria-expanded="false" aria-controls="letterPaper" aria-label="Buka atau lipat amplop surat">
+          <span class="env-base"></span>
+          <span class="env-bottom"></span>
+          <span class="env-flap"></span>
+          <span class="env-seal" aria-hidden="true">❤</span>
+        </button>
+        <span class="env-caption" id="envCaption">Ketuk amplop untuk membuka surat</span>
+
+        <article class="letter-paper" id="letterPaper">
+          <h3 class="letter-to">Hai, Rini.</h3>
+          <span class="letter-sub">Untuk Marini Nur Fitriana</span>
+          <p>Aku bersyukur kita dipertemukan dan bisa mulai berjalan bersama seperti sekarang. Kadang aku tidak selalu pandai memilih kata yang indah, jadi lewat dapur kecil ini aku mencoba menyampaikannya pelan-pelan.</p>
+          <p>Terima kasih karena sudah menjadi dirimu sendiri. Aku menghargai cara kamu membawa suasana, kesabaranmu saat menghadapi hari yang ramai, dan bagaimana kamu tetap menyempatkan ruang untuk hal yang kamu sukai.</p>
+          <p>Soal kesukaanmu memasak, aku benar-benar mendukungmu. Terus saja mencoba, belajar, dan berkembang di ritmemu sendiri; tidak perlu terburu-buru mengejar ekspektasi orang lain.</p>
+          <p>Aku tahu tidak ada hubungan yang selalu mulus tanpa perbedaan. Karena itu, aku ingin kita terus belajar saling memahami, mendengarkan sebelum menilai, dan menjaga perasaan satu sama lain dengan hormat.</p>
+          <p>Semoga ke depan cerita kita tumbuh pelan tetapi baik, penuh obrolan hangat, tawa yang jujur, dan langkah yang sama-sama nyaman dijalani.</p>
+          <p class="letter-sign">Dengan tulus,<br />Ikram</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- H. PERJALANAN HUBUNGAN KITA -->
+    <section class="chapter" id="perjalanan">
+      <span class="chapter-eyebrow sage">Bab 6 &bull; Hitungan Hari</span>
+      <div class="journey-head">
+        <span class="couple-pill">Ikram ❤️ Rini &bull; 21 November 2026</span>
+        <h2>Sejak 21 November 2026, Ada Cerita yang Kita Mulai.</h2>
+      </div>
+
+      <div class="counter-grid" aria-live="polite">
+        <div class="time-tile"><span id="daysCount">0</span><small>Hari</small></div>
+        <div class="time-tile"><span id="hoursCount">00</span><small>Jam</small></div>
+        <div class="time-tile"><span id="minutesCount">00</span><small>Menit</small></div>
+        <div class="time-tile"><span id="secondsCount">00</span><small>Detik</small></div>
+      </div>
+
+      <p class="journey-note">
+        Setiap hari bukan tentang siapa yang paling sempurna, tetapi tentang bagaimana kita tetap mau saling memilih dan saling menghargai.
+      </p>
+      <p class="tz-meta" id="journeyMeta">Perhitungan otomatis mengikuti waktu Asia/Makassar (WITA).</p>
+    </section>
+
+    <!-- I. MINI GAME -->
+    <section class="chapter" id="mini-game">
+      <span class="chapter-eyebrow">Bab 7 &bull; Permainan Kecil</span>
+      <h2>Seberapa Kenal Kamu dengan Ikram?</h2>
+      <p class="chapter-lead">Santai saja, ini kuis tanpa nilai merah. Jawab sesuai yang paling cocok menurutmu.</p>
+
+      <div id="quizPlayArea">
+        <div class="quiz-meta">
+          <span id="quizStep">Pertanyaan 1 / 5</span>
+          <span id="quizTag">Mode Santai</span>
+        </div>
+        <div class="quiz-progress"><span id="quizFill"></span></div>
+        <h3 class="quiz-q" id="quizQuestion"></h3>
+        <div class="quiz-opts" id="quizOptions"></div>
+        <p class="quiz-reply" id="quizReply" hidden aria-live="polite"></p>
+        <button type="button" class="btn btn-sage quiz-next" id="quizNextBtn" hidden>Pertanyaan Berikutnya</button>
+      </div>
+
+      <div class="quiz-done" id="quizDone" hidden>
+        <h3>Selesai! Chef Rini Lulus dengan Nilai Penuh</h3>
+        <p id="quizSummary">Apa pun pilihanmu tadi, jawaban favoritku tetap satu: bisa terus ngobrol santai dan belajar saling mengerti bersamamu.</p>
+        <button type="button" class="btn btn-cream" id="quizRestartBtn">Main Ulang</button>
+      </div>
+    </section>
+
+    <!-- J. TOMBOL KEJUTAN (22 PESAN) -->
+    <section class="chapter" id="kejutan">
+      <span class="chapter-eyebrow rose">Bab 8 &bull; Kejutan</span>
+      <div class="surprise-wrap">
+        <h2>Pesan Rahasia dari Dapur</h2>
+        <p class="chapter-lead">Ada 22 pesan tersembunyi di balik tombol ini. Setiap klik membuka pesan baru tanpa mengulang sebelum semuanya habis.</p>
+        <button type="button" class="btn btn-rose" id="surpriseBtn">Buka Kejutan Berikutnya 🎁</button>
+        <div class="surprise-card" id="surpriseCard" hidden aria-live="polite">
+          <p id="surpriseText"></p>
+          <small id="surpriseCounter"></small>
+        </div>
+      </div>
+    </section>
+
+    <!-- K. PENUTUP & WHATSAPP -->
+    <section class="chapter closing-chapter" id="penutup">
+      <span class="closing-heart" aria-hidden="true">❤️</span>
+      <h2>TERIMA KASIH SUDAH MENJADI BAGIAN DARI CERITAKU, RINI ❤️</h2>
+      <p>
+        Aku membuat website kecil ini bukan karena aku pandai membuat sesuatu yang sempurna. Aku hanya ingin menunjukkan bahwa ada seseorang yang bersedia meluangkan waktu untuk membuat sesuatu khusus buat kamu.
+      </p>
+      <p>
+        Jangan berhenti tersenyum, jangan berhenti memasak hal-hal yang kamu sukai, dan jangan lupa bahwa kamu juga pantas mendapatkan perhatian, kebahagiaan, dan kasih sayang.
+      </p>
+      <p class="closing-sign">Dengan penuh rasa sayang, Muh Ikram ❤️</p>
+
+      <div class="closing-actions">
+        <a class="btn btn-wa" id="waReplyBtn" href="https://wa.me/6282214442021" target="_blank" rel="noopener noreferrer">
+          BALAS PESAN IKRAM DI SINI ❤️
+        </a>
+        <button type="button" class="btn btn-cream" id="replayBtn">Baca Lagi dari Pembuka</button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      Dapur Kecil Rini &bull; Dibuat khusus untuk Marini Nur Fitriana
+    </footer>
+  </main>
+
+  <script>
+    "use strict";
+
+    /* ================================================================
+       KONFIGURASI UTAMA (Tanpa NIM agar tetap aman di web publik)
+       ================================================================ */
+    const APP_CONFIG = {
+      startDateISO: "2026-11-21", // 21 November 2026
+      timezone: "Asia/Makassar",
+      whatsappNumber: "6282214442021",
+      whatsappMessage:
+        "Hai, Ikram! ❤️ Aku sudah membaca hadiah digital buatanmu. Terima kasih sudah membuat sesuatu yang manis dan khusus untukku. Aku senyum-senyum sendiri bacanya! 🥰"
+    };
+
+    /* ================================================================
+       D. 64 PESAN ORISINAL (8 kategori x 8 pesan)
+       ================================================================ */
+    const CATEGORY_META = {
+      semua: "Semua",
+      memasak: "Bertema Memasak",
+      romantis: "Romantis",
+      gombal: "Gombal",
+      lucu: "Lucu & Jahil",
+      salting: "Bikin Salting",
+      kangen: "Kangen",
+      apresiasi: "Apresiasi Rini",
+      dukungan: "Saat Lelah"
+    };
+
+    const MESSAGES = [
+      // Bertema Memasak (8)
+      { cat: "memasak", text: "Rini, kalau kamu sedang sibuk memasak, jangan lupa jaga kesehatan. Aku memang suka masakanmu, tetapi aku jauh lebih peduli sama orang yang memasaknya." },
+      { cat: "memasak", text: "Katanya resep yang enak membutuhkan bahan berkualitas. Pantas saja aku betah, karena di dalam hidupku ada kamu." },
+      { cat: "memasak", text: "Kalau aku boleh memilih satu menu setiap hari, aku pilih menghabiskan waktu bersamamu. Tidak perlu restoran mahal, yang penting ada kamu." },
+      { cat: "memasak", text: "Di dapur, rasa muncul dari ketelatenan; di hubungan kita, rasa nyaman juga muncul karena kita sama-sama mau sabar." },
+      { cat: "memasak", text: "Jangan lupa minum air putih waktu lagi berkutat di dapur. Chef juga perlu dirawat, bukan cuma resepnya." },
+      { cat: "memasak", text: "Kalau suatu hari masakanmu kurang pas di lidahmu sendiri, tetap tenang saja; proses belajar itu memang bagian dari seru-serunya memasak." },
+      { cat: "memasak", text: "Aroma paling menyenangkan menurutku bukan cuma dari makanan hangat, tapi juga dari cerita antusiasmu setelah selesai berkarya di dapur." },
+      { cat: "memasak", text: "Aku tidak pandai meramu bumbu, jadi izinkan aku bantu jadi pengingat supaya kamu tidak kelelahan." },
+
+      // Romantis (8)
+      { cat: "romantis", text: "Aku tidak sedang mencari pasangan yang serba sempurna. Aku cuma ingin seseorang yang mau berjalan pelan dan saling menjaga denganku, seperti kamu." },
+      { cat: "romantis", text: "Dari banyak percakapan yang lewat setiap hari, ngobrol santai denganmu tetap jadi bagian yang paling kutunggu." },
+      { cat: "romantis", text: "Kehadiranmu tidak membuat semua masalahku hilang otomatis, tapi bikin aku merasa tidak sendirian menghadapinya." },
+      { cat: "romantis", text: "Lucu rasanya bagaimana satu orang bisa bikin hari yang biasa saja terasa layak diingat lebih lama." },
+      { cat: "romantis", text: "Aku suka cara kita tetap bisa merasa nyaman meskipun topik obrolannya sederhana sekali." },
+      { cat: "romantis", text: "Kalau ditanya hal apa yang ingin terus kurawat tahun ini, jawabanku sederhana: cerita yang sedang kita bangun." },
+      { cat: "romantis", text: "Mungkin aku tidak selalu pandai mengucapkan kalimat manis di waktu yang tepat, tapi niatku menjagamu selalu serius." },
+      { cat: "romantis", text: "Terima kasih sudah memberi kesempatan supaya aku bisa mengenalmu lebih dekat dari hari ke hari." },
+
+      // Gombal (8)
+      { cat: "gombal", text: "Kamu itu mirip notifikasi penting; begitu muncul di layar, rencana sok fokusku langsung buyar." },
+      { cat: "gombal", text: "Kalau gula punya saingan berat, kayaknya senyummu sudah langsung masuk daftar finalis." },
+      { cat: "gombal", text: "Sinyal HP boleh kadang timbul tenggelam, asal perhatian kita jangan sampai ikut putus." },
+      { cat: "gombal", text: "Aku tidak butuh peta buat tahu arah pulang yang tenang, karena biasanya berhenti di percakapan kita." },
+      { cat: "gombal", text: "Kalau rasa kangen bisa ditukar kuota internet, sepertinya paketanku sudah tidak pernah habis." },
+      { cat: "gombal", text: "Jangan heran kalau aku sering lupa tadi mau bicara apa begitu kamu balas menatap." },
+      { cat: "gombal", text: "Kayaknya kamu memang cocok jadi chef; soalnya perasaan yang biasa saja bisa kamu olah jadi bikin betah." },
+      { cat: "gombal", text: "Kata orang jangan terlalu banyak yang manis. Tapi bagaimana, yang bikin betah justru kamu." },
+
+      // Lucu & Jahil (8)
+      { cat: "lucu", text: "Rencana awalnya mau pura-pura cool lima menit, tapi lihat balasan lucumu saja sudah keburu ketawa duluan." },
+      { cat: "lucu", text: "Jujur, aku sering membuka ruang chat kita berulang kali padahal sudah tahu tidak ada pesan baru." },
+      { cat: "lucu", text: "Pencapaian paling konsistenku belakangan ini adalah gagal bertahan ngambek terlalu lama sama kamu." },
+      { cat: "lucu", text: "Kalau ada kompetisi menebak alasan kenapa aku tiba-tiba senyum di depan layar, jawabannya hampir pasti kamu." },
+      { cat: "lucu", text: "Hati-hati ya, terlalu menggemaskan itu berisiko membuat orang lain susah berkonsentrasi." },
+      { cat: "lucu", text: "Aku sudah coba belajar cuek dari artikel internet, tapi gagal di bab pertama gara-gara kamu menyapa." },
+      { cat: "lucu", text: "Tadi niatnya mau langsung tidur cepat; sayangnya kepalaku masih betah mengulang cerita lucu darimu." },
+      { cat: "lucu", text: "Kadang aku bingung, ini aku yang terlalu cepat luluh atau kamu yang memang jago bikin suasana cair." },
+
+      // Bikin Salting (8)
+      { cat: "salting", text: "Namamu muncul di layar saja sudah cukup bikin tanganku bergerak lebih cepat daripada biasanya." },
+      { cat: "salting", text: "Kalau sekarang aku terlihat tenang waktu bicara denganmu, sebenarnya di dalam kepala sudah sedikit gugup." },
+      { cat: "salting", text: "Aneh ya, kalimat sederhana seperti 'sudah makan?' darimu bisa terasa hangat sekali." },
+      { cat: "salting", text: "Kadang aku membaca ulang pesan baikmu waktu sedang capek, cuma buat mengingat alasan tersenyum." },
+      { cat: "salting", text: "Boleh nggak sesekali aku mengakui terang-terangan kalau kamu memang bikin aku salah tingkah?" },
+      { cat: "salting", text: "Terima kasih sudah bikin hal yang sepele terasa seperti perhatian yang besar." },
+      { cat: "salting", text: "Coba jangan senyum dulu baca bagian ini, takut nanti aku ketahuan lagi ikut senyum juga." },
+      { cat: "salting", text: "Ada versi terbaik dari hari yang berantakan, yaitu saat akhirnya bisa cerita pelan denganmu." },
+
+      // Kangen (8)
+      { cat: "kangen", text: "Waktu paling rawan kepikiran kamu biasanya muncul saat semuanya sudah mulai sepi menjelang malam." },
+      { cat: "kangen", text: "Tadi aku melihat hal menarik di jalan, dan orang pertama yang ingin kuberi tahu tetap kamu." },
+      { cat: "kangen", text: "Tidak perlu obrolan panjang; dengar kabar singkat bahwa kamu baik-baik saja sering sudah menenangkan." },
+      { cat: "kangen", text: "Jarak waktu dari satu obrolan ke obrolan berikutnya entah kenapa terasa lebih lambat ketika sedang rindu." },
+      { cat: "kangen", text: "Kalau rindu punya jadwal libur, sepertinya di kepalaku belum pernah kebagian tanggal merah." },
+      { cat: "kangen", text: "Semoga hari ini berjalan lancar untukmu, sampai nanti kita sempat bercerita lagi." },
+      { cat: "kangen", text: "Ada banyak hal yang bisa kutunda besok, kecuali rasa kangen yang datang tanpa izin." },
+      { cat: "kangen", text: "Kapan-kapan kalau sama-sama punya waktu luang, aku ingin dengar ceritamu langsung tanpa terburu-buru." },
+
+      // Apresiasi untuk Rini (8)
+      { cat: "apresiasi", text: "Aku menghargai usahamu untuk tetap bertahan dan belajar hal baru setiap hari, Rini." },
+      { cat: "apresiasi", text: "Punya ketertarikan seperti memasak itu hal yang berharga; semoga kamu selalu senang menjalaninya." },
+      { cat: "apresiasi", text: "Terima kasih sudah menjadi orang yang tulus tanpa harus memaksakan diri terlihat sempurna." },
+      { cat: "apresiasi", text: "Aku senang melihat sisi dirimu yang semangat saat membahas sesuatu yang kamu sukai." },
+      { cat: "apresiasi", text: "Kamu pantas mendapatkan lingkungan dan orang-orang yang menghargai prosesmu, bukan hanya hasil akhirnya." },
+      { cat: "apresiasi", text: "Cara kamu peduli pada hal-hal kecil adalah salah satu alasan kenapa aku merasa beruntung mengenalmu." },
+      { cat: "apresiasi", text: "Jangan meremehkan langkah kecil yang kamu ambil hari ini; semuanya tetap berarti." },
+      { cat: "apresiasi", text: "Terima kasih sudah mau berbagi cerita dan waktu bersama Ikram sejauh ini." },
+
+      // Dukungan Saat Lelah (8)
+      { cat: "dukungan", text: "Kalau hari ini terasa berat, istirahat dulu. Kamu tidak harus menyelesaikan semuanya sekaligus." },
+      { cat: "dukungan", text: "Tidak apa-apa kalau energimu sedang turun; besok masih ada kesempatan untuk memulai lagi dengan pelan." },
+      { cat: "dukungan", text: "Jangan lupa makan yang benar ya. Badan yang capek tetap butuh tenaga buat pulih." },
+      { cat: "dukungan", text: "Kalau kepalamu lagi penuh, tidak usah dipaksa langsung mencari solusi malam ini. Cerita saja kalau mau." },
+      { cat: "dukungan", text: "Kamu boleh kok mengambil jeda dari kesibukan tanpa merasa bersalah." },
+      { cat: "dukungan", text: "Meskipun aku tidak selalu bisa ada di dekatmu secara langsung, dukungan kecilku selalu berjalan buatmu." },
+      { cat: "dukungan", text: "Tarik napas pelan, lepas perlahan. Satu hal kecil pada satu waktu sudah cukup." },
+      { cat: "dukungan", text: "Di hari yang melelahkan sekalipun, tetap ingat bahwa kamu berharga dan tidak sendirian." }
+    ];
+
+    /* ================================================================
+       E. PENGHARGAAN CHEF RINI (Tanpa mengarang prestasi/menu spesifik)
+       ================================================================ */
+    const AWARDS = [
+      { icon: "😊", title: "Senyum paling manis di dapur", note: "Buat yang selalu punya cara sederhana membuat suasana terasa jauh lebih hangat." },
+      { icon: "👩‍🍳", title: "Chef paling menggemaskan", note: "Tetap semangat belajar dan bereksperimen dengan hal-hal yang memang kamu sukai." },
+      { icon: "🍰", title: "Pemilik resep kebahagiaan", note: "Tidak butuh bahan rumit; kehadiranmu saja sudah memberi rasa nyaman tersendiri." },
+      { icon: "📖", title: "Orang yang masakannya selalu punya cerita", note: "Karena setiap proses yang dijalani dengan hati selalu layak untuk diapresiasi." }
+    ];
+
+    /* ================================================================
+       F. MODE JAHIL (12 KARTU)
+       ================================================================ */
+    const TEASE_CARDS = [
+      { featured: true, q: "Chef Rini, saya mau mengajukan komplain!", btn: "Komplain apa?", a: "Kenapa kamu bisa bikin aku kangen bahkan saat aku sedang sibuk? Ini melanggar ketentuan ketenangan hati! 😂❤️" },
+      { q: "Jujur, kamu kadang bikin aku susah fokus.", btn: "Kok bisa?", a: "Lagi ngerjain sesuatu serius, tiba-tiba kepikiran cerita recehmu. Jadi siapa yang mau tanggung jawab?" },
+      { q: "Aku berniat ngambek sedikit hari ini.", btn: "Terus jadinya?", a: "Gagal di menit ketiga karena kamu keburu bikin aku tersenyum sendiri." },
+      { q: "Menurutku kamu itu terlalu berbahaya.", btn: "Bahaya gimana?", a: "Pesan singkat darimu saja bisa mengubah mood yang awalnya datar jadi langsung semangat." },
+      { q: "Ada satu hal yang agak tidak adil darimu.", btn: "Apa tuh?", a: "Kamu tidak sedang melakukan apa-apa yang heboh, tapi tetap saja berhasil mencuri perhatianku." },
+      { q: "Kayaknya kamu harus bayar pajak perhatian.", btn: "Lho, kenapa?", a: "Soalnya kamu terlalu sering lewat di kepalaku tanpa izin sejak pagi." },
+      { q: "Aku mau protes soal aturan tidurku.", btn: "Emang kenapa?", a: "Sejak kenal kamu, jam tidur jadi sering mundur gara-gara masih betah mengobrol." },
+      { q: "Sebenarnya aku ingin terlihat jaim di depanmu.", btn: "Berhasil nggak?", a: "Sayangnya tidak. Tiap kamu bercanda, pertahananku langsung bubar." },
+      { q: "Kenapa kamu selalu punya efek samping?", btn: "Efek apa?", a: "Efek senyum mendadak di layar HP sampai orang di sekitar curiga." },
+      { q: "Aku punya daftar komplain panjang tentangmu.", btn: "Boleh lihat?", a: "Isinya cuma satu baris yang diulang-ulang: terlalu bikin kangen." },
+      { q: "Kalau dapurmu menerima saran menu...", btn: "Saran apa?", a: "Tolong masukkan lebih banyak waktu luang supaya kita bisa lebih sering ngobrol santai." },
+      { q: "Satu tuduhan terakhir untuk Chef Rini.", btn: "Apa lagi nih?", a: "Dituduh membuat Ikram merasa sangat beruntung bisa mengenalmu." }
+    ];
+
+    /* ================================================================
+       I. MINI GAME (5 PERTANYAAN RINGAN)
+       ================================================================ */
+    const QUIZ_ITEMS = [
+      {
+        q: "Kalau aku sedang lapar, apa yang paling aku inginkan?",
+        options: [
+          { text: "Makan sambil dengar cerita Rini", reply: "Benar sekali. Perut kenyang itu penting, tapi ditemani ceritamu jauh lebih menyenangkan." },
+          { text: "Makanan enak yang dipilih bareng", reply: "Cocok juga. Yang paling penting bukan cuma menunya, tapi bisa menghabiskan waktu bersama." },
+          { text: "Apa saja asal tidak makan sendirian", reply: "Jujur, makanan sederhana pun terasa jauh lebih hangat kalau ada teman ngobrol yang tepat." }
+        ]
+      },
+      {
+        q: "Menurutmu, apa yang lebih membuat Ikram bahagia?",
+        options: [
+          { text: "Melihat Rini tersenyum dan bersemangat", reply: "Itu jawabannya. Melihatmu nyaman dengan hal yang kamu sukai sudah bikin ikut senang." },
+          { text: "Mendapat kabar baik dari Rini", reply: "Bener banget, sekecil apa pun kabar baikmu selalu bikin hariku ikut cerah." },
+          { text: "Bisa saling menghargai setiap hari", reply: "Tepat. Rasa tenang dan saling memahami selalu jadi hal paling berharga." }
+        ]
+      },
+      {
+        q: "Kamu lebih suka dipuji karena masakanmu atau karena senyummu?",
+        options: [
+          { text: "Karena masakan dong", reply: "Siap, Chef. Usaha dan ketelatenanmu di dapur memang selalu pantas dapat apresiasi." },
+          { text: "Karena senyum saja", reply: "Kalau begitu, jangan jarang tersenyum ya; efeknya cukup ampuh bikin hari lebih ringan." },
+          { text: "Dua-duanya boleh nggak?", reply: "Boleh banget. Keduanya memang kombinasi yang paling bikin Ikram susah berpaling." }
+        ]
+      },
+      {
+        q: "Kalau suatu hari kita sedang berbeda pendapat, langkah paling pas adalah?",
+        options: [
+          { text: "Tarik napas dulu lalu bicara pelan", reply: "Setuju. Api kecil jauh lebih gampang ditenangkan sebelum terlanjur besar." },
+          { text: "Dengarkan alasan masing-masing", reply: "Mantap. Saling memahami selalu lebih baik daripada berlomba siapa paling benar." },
+          { text: "Selesaikan sambil minum yang hangat", reply: "Ide yang bagus; suasana santai biasanya bikin pikiran jauh lebih jernih." }
+        ]
+      },
+      {
+        q: "Seberapa besar rasa sayang Ikram sejak 21 November 2026?",
+        options: [
+          { text: "Cukup untuk terus dijaga", reply: "Dan ingin terus dirawat pelan-pelan di hari-hari berikutnya." },
+          { text: "Lebih besar dari yang sering terucap", reply: "Ketahuan deh. Kadang memang lebih mudah ditunjukkan lewat perhatian kecil." },
+          { text: "Tumbuh bersama waktu", reply: "Itu yang paling sehat dan tulus. Terima kasih sudah berjalan bersama, Rini." }
+        ]
+      }
+    ];
+
+    /* ================================================================
+       J. 22 PESAN KEJUTAN (Acak tanpa berulang sampai habis)
+       ================================================================ */
+    const SURPRISE_MESSAGES = [
+      "Ketahuan! Chef Rini sedang senyum-senyum sendiri, ya? 😂",
+      "Kalau hari ini melelahkan, istirahat dulu. Tidak semua hal harus diselesaikan sekaligus.",
+      "Terima kasih sudah menjadi bagian dari cerita yang ingin terus aku rawat.",
+      "Pesan dari dapur: satu hati sedang mengirimkan 1000 pelukan untuk pemilik senyum paling manis.",
+      "Jangan lupa minum air putih sekarang sebelum lanjut membaca.",
+      "Aku tidak pernah bosan mendengar cerita tentang hal kecil yang kamu temui hari ini.",
+      "Kalau lagi bingung mau melakukan apa, coba dengarkan lagu yang tenang dan tarik napas pelan.",
+      "Satu pengingat kecil: kamu sudah berjuang cukup baik hari ini.",
+      "Rini, tetaplah jadi dirimu sendiri. Versi itu sudah sangat cukup.",
+      "Selamat, rasa penasaranmu berhasil membuka satu lagi bukti bahwa ada yang memikirkanmu.",
+      "Kalau suatu hari kamu merasa kurang percaya diri, baca lagi surat di amplop tadi ya.",
+      "Semoga besok ada lebih banyak hal kecil yang membuatmu tertawa lepas.",
+      "Tidak ada resep rahasia yang lebih penting daripada komunikasi yang jujur.",
+      "Terima kasih sudah tetap sabar menghadapi sisi diriku yang kadang menyebalkan.",
+      "Aku senang bisa mendukung hobimu memasak dari kejauhan maupun dari dekat.",
+      "Kalau butuh teman ngobrol tanpa dihakimi, tombol WhatsApp di bawah selalu terbuka.",
+      "Coba perhatikan: kamu masih senyum atau pura-pura serius sekarang?",
+      "Jangan terlalu keras pada diri sendiri; setiap orang butuh waktu untuk berkembang.",
+      "Hari yang terasa lambat biasanya jadi sedikit lebih ringan setelah berbagi cerita.",
+      "Catatan kecil: ada satu nama yang cukup sering muncul di doaku, yaitu Marini Nur Fitriana.",
+      "Boleh saja sesekali merasa lelah, asalkan jangan lupa bahwa kamu tetap pantas bahagia.",
+      "Kalau sudah sampai pesan terakhir ini, berarti kamu benar-benar menjelajahi semuanya. Makasih banyak, Rini."
+    ];
+
+    /* ================================================================
+       MUSIK LATAR ORISINAL (Web Audio API - Aman & Lembut)
+       ================================================================ */
+    const BackgroundMusic = (() => {
+      let ctx = null;
+      let masterGain = null;
+      let timerId = null;
+      let playing = false;
+      let muted = false;
+      let step = 0;
+
+      const chords = [
+        [261.63, 329.63, 392.00, 493.88],
+        [220.00, 261.63, 329.63, 392.00],
+        [174.61, 220.00, 261.63, 329.63],
+        [196.00, 246.94, 293.66, 392.00]
+      ];
+      const notes = [659.25, 587.33, 523.25, 659.25, 523.25, 493.88, 440.00, 523.25, 440.00, 523.25, 587.33, 523.25, 493.88, 523.25, 587.33, 659.25];
+
+      function ensureCtx() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return false;
+        if (!ctx) {
+          ctx = new AudioCtx();
+          masterGain = ctx.createGain();
+          masterGain.gain.value = 0.06;
+          masterGain.connect(ctx.destination);
+        }
+        return true;
+      }
+
+      function strike(freq, t, dur, vol) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(vol, t + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(t);
+        osc.stop(t + dur + 0.04);
+      }
+
+      function tick() {
+        if (!ctx || !playing || muted) return;
+        const now = ctx.currentTime + 0.03;
+        if (step % 4 === 0) {
+          const chord = chords[Math.floor(step / 4) % chords.length];
+          chord.slice(0, 3).forEach((f, i) => strike(f, now + i * 0.08, 3.0, 0.18));
+        }
+        strike(notes[step % notes.length], now, 1.25, 0.28);
+        step++;
+      }
+
+      function start() {
+        if (!ensureCtx()) return false;
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        if (playing) return true;
+        playing = true;
+        muted = false;
+        masterGain.gain.setTargetAtTime(0.06, ctx.currentTime, 0.12);
+        tick();
+        timerId = window.setInterval(tick, 800);
+        return true;
+      }
+
+      function stop() {
+        playing = false;
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function toggle() {
+        if (!ctx) {
+          start();
+          return false;
+        }
+        muted = !muted;
+        if (!muted && ctx.state === "suspended") ctx.resume().catch(() => {});
+        masterGain.gain.setTargetAtTime(muted ? 0.0001 : 0.06, ctx.currentTime, 0.08);
+        return muted;
+      }
+
+      window.addEventListener("pagehide", stop);
+      return { start, toggle, stop, get muted() { return muted; } };
+    })();
+
+    /* ================================================================
+       UTILITAS UMUM
+       ================================================================ */
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function burstFrom(el, symbols = ["❤️", "✨", "🌸"], count = 10) {
+      if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      for (let i = 0; i < count; i++) {
+        const node = document.createElement("span");
+        node.className = "burst-particle";
+        node.textContent = symbols[i % symbols.length];
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        const dist = 46 + Math.random() * 72;
+        node.style.left = `${cx}px`;
+        node.style.top = `${cy}px`;
+        node.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        node.style.setProperty("--ty", `${Math.sin(angle) * dist - 14}px`);
+        node.style.setProperty("--tr", `${Math.round(Math.random() * 50 - 25)}deg`);
+        document.body.appendChild(node);
+        node.addEventListener("animationend", () => node.remove());
+      }
+    }
+
+    function initAmbient() {
+      const layer = document.getElementById("ambientLayer");
+      if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const stars = window.innerWidth < 600 ? 16 : 26;
+      const floats = window.innerWidth < 600 ? 9 : 14;
+      const icons = ["♡", "♥", "✿", "✦"];
+
+      for (let i = 0; i < stars; i++) {
+        const s = document.createElement("span");
+        s.className = "sparkle";
+        const sz = (Math.random() * 4 + 3).toFixed(1);
+        s.style.width = `${sz}px`;
+        s.style.height = `${sz}px`;
+        s.style.left = `${Math.random() * 100}%`;
+        s.style.top = `${Math.random() * 100}%`;
+        s.style.setProperty("--dur", `${(Math.random() * 3 + 3).toFixed(2)}s`);
+        s.style.setProperty("--delay", `${(Math.random() * 4).toFixed(2)}s`);
+        layer.appendChild(s);
+      }
+
+      for (let i = 0; i < floats; i++) {
+        const f = document.createElement("span");
+        f.className = "floating-item";
+        f.textContent = icons[i % icons.length];
+        f.style.left = `${Math.random() * 96}%`;
+        f.style.color = i % 2 === 0 ? "rgba(199, 92, 116, 0.34)" : "rgba(91, 119, 94, 0.28)";
+        f.style.setProperty("--size", `${13 + Math.round(Math.random() * 8)}px`);
+        f.style.setProperty("--dur", `${(13 + Math.random() * 9).toFixed(2)}s`);
+        f.style.setProperty("--delay", `${(Math.random() * 10).toFixed(2)}s`);
+        f.style.setProperty("--drift", `${Math.round(Math.random() * 50 - 25)}px`);
+        f.style.setProperty("--rot", `${Math.round(Math.random() * 40 - 20)}deg`);
+        f.style.setProperty("--alpha", "0.42");
+        layer.appendChild(f);
+      }
+    }
+
+    /* ================================================================
+       INISIALISASI SELURUH FITUR
+       ================================================================ */
+    document.addEventListener("DOMContentLoaded", () => {
+      initAmbient();
+
+      // Pasang tautan WhatsApp resmi + URL-encode pesan
+      const waBtn = document.getElementById("waReplyBtn");
+      waBtn.href = `https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(APP_CONFIG.whatsappMessage)}`;
+
+      // A. Pembuka & Musik
+      const openingScreen = document.getElementById("openingScreen");
+      const mainShell = document.getElementById("mainShell");
+      const enterBtn = document.getElementById("enterBtn");
+      const musicToggle = document.getElementById("musicToggle");
+      const musicLabel = document.getElementById("musicLabel");
+      const backTopBtn = document.getElementById("backTopBtn");
+
+      function syncMusicUI() {
+        musicToggle.classList.toggle("playing", !BackgroundMusic.muted);
+        musicLabel.textContent = BackgroundMusic.muted ? "Musik: Off" : "Musik: On";
+      }
+
+      enterBtn.addEventListener("click", () => {
+        burstFrom(enterBtn, ["❤️", "🌸", "✨", "🧁"], 18);
+        BackgroundMusic.start();
+        musicToggle.classList.remove("hidden");
+        syncMusicUI();
+        openingScreen.classList.add("is-leaving");
+        mainShell.classList.remove("is-waiting");
+      });
+
+      musicToggle.addEventListener("click", () => {
+        BackgroundMusic.toggle();
+        syncMusicUI();
+      });
+
+      document.getElementById("replayBtn").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(() => {
+          openingScreen.classList.remove("is-leaving");
+        }, 380);
+      });
+
+      window.addEventListener("scroll", () => {
+        backTopBtn.classList.toggle("show", window.scrollY > 420);
+      }, { passive: true });
+
+      backTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // C. Checklist Bahan Resep
+      const ingChecks = document.querySelectorAll('#ingredientList input[type="checkbox"]');
+      const recipeStatus = document.getElementById("recipeStatus");
+      function updateRecipeStatus() {
+        let done = 0;
+        ingChecks.forEach((cb) => {
+          cb.closest("label").classList.toggle("checked", cb.checked);
+          if (cb.checked) done++;
+        });
+        recipeStatus.textContent = done === ingChecks.length
+          ? "Semua bahan lengkap. Siap diaduk dengan penuh kasih sayang!"
+          : `${done} dari ${ingChecks.length} bahan sudah disiapkan.`;
+      }
+      ingChecks.forEach((cb) => cb.addEventListener("change", updateRecipeStatus));
+
+      // D. Koleksi 64 Kata Romantis (shuffled non-repeating deck)
+      const filterRow = document.getElementById("categoryFilters");
+      const quoteBody = document.getElementById("quoteBody");
+      const quoteBadge = document.getElementById("quoteBadge");
+      const quoteCounter = document.getElementById("quoteCounter");
+      let activeCat = "semua";
+      let deck = [];
+      let deckPos = 0;
+      let lastText = "";
+      let activeMsg = MESSAGES[0];
+
+      Object.entries(CATEGORY_META).forEach(([key, label]) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip" + (key === "semua" ? " active" : "");
+        chip.textContent = label;
+        chip.addEventListener("click", () => {
+          filterRow.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          activeCat = key;
+          buildDeck();
+          nextQuote(true);
+        });
+        filterRow.appendChild(chip);
+      });
+
+      function buildDeck() {
+        const pool = activeCat === "semua" ? MESSAGES : MESSAGES.filter((m) => m.cat === activeCat);
+        deck = shuffle(pool);
+        if (deck.length > 1 && deck[0].text === lastText) {
+          [deck[0], deck[1]] = [deck[1], deck[0]];
+        }
+        deckPos = 0;
+      }
+
+      function nextQuote(animate = true) {
+        if (deckPos >= deck.length) buildDeck();
+        const item = deck[deckPos];
+        activeMsg = item;
+        lastText = item.text;
+        const idxShow = deckPos + 1;
+        const total = deck.length;
+        deckPos++;
+
+        const apply = () => {
+          quoteBadge.textContent = CATEGORY_META[item.cat] || item.cat;
+          quoteCounter.textContent = `${idxShow} / ${total}`;
+          quoteBody.textContent = `"${item.text}"`;
+          quoteBody.classList.remove("swapping");
+        };
+
+        if (animate) {
+          quoteBody.classList.add("swapping");
+          setTimeout(apply, 180);
+        } else {
+          apply();
+        }
+      }
+
+      buildDeck();
+      nextQuote(false);
+
+      document.getElementById("nextQuoteBtn").addEventListener("click", (e) => {
+        nextQuote(true);
+        burstFrom(e.currentTarget, ["❤️", "✨"], 6);
+      });
+
+      const copyQuoteBtn = document.getElementById("copyQuoteBtn");
+      copyQuoteBtn.addEventListener("click", async () => {
+        const orig = copyQuoteBtn.textContent;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(activeMsg.text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = activeMsg.text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          copyQuoteBtn.textContent = "Tersalin! ❤️";
+        } catch {
+          copyQuoteBtn.textContent = "Tekan tahan teksnya untuk menyalin";
+        }
+        setTimeout(() => { copyQuoteBtn.textContent = orig; }, 1900);
+      });
+
+      // E. Penghargaan Chef Rini
+      const awardGrid = document.getElementById("awardGrid");
+      AWARDS.forEach((a) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "award-card";
+        btn.innerHTML = `
+          <div class="award-top">
+            <span class="award-icon" aria-hidden="true">${a.icon}</span>
+            <div>
+              <h3>${a.title}</h3>
+              <span class="award-hint">Ketuk untuk baca catatan</span>
+            </div>
+          </div>
+          <p class="award-note">${a.note}</p>
+        `;
+        btn.addEventListener("click", () => {
+          const opening = !btn.classList.contains("open");
+          btn.classList.toggle("open", opening);
+          if (opening) burstFrom(btn, ["🌸", "✨", "❤️"], 6);
+        });
+        awardGrid.appendChild(btn);
+      });
+
+      // F. Mode Jahil (12 kartu)
+      const teaseGrid = document.getElementById("teaseGrid");
+      TEASE_CARDS.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "tease-card" + (item.featured ? " featured" : "");
+        const q = document.createElement("p");
+        q.className = "tease-q";
+        q.textContent = item.q;
+        const a = document.createElement("p");
+        a.className = "tease-a";
+        a.textContent = item.a;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-sage tease-toggle";
+        btn.textContent = item.btn;
+        btn.addEventListener("click", () => {
+          const opened = card.classList.toggle("revealed");
+          btn.textContent = opened ? "Tutup" : item.btn;
+          if (opened) burstFrom(btn, ["😂", "❤️"], 6);
+        });
+        card.append(q, a, btn);
+        teaseGrid.appendChild(card);
+      });
+
+      // G. Amplop Surat
+      const envelopeBtn = document.getElementById("envelopeBtn");
+      const letterPaper = document.getElementById("letterPaper");
+      const envCaption = document.getElementById("envCaption");
+      envelopeBtn.addEventListener("click", () => {
+        const isOpen = envelopeBtn.classList.toggle("open");
+        letterPaper.classList.toggle("open", isOpen);
+        envelopeBtn.setAttribute("aria-expanded", String(isOpen));
+        envCaption.textContent = isOpen ? "Ketuk amplop lagi untuk melipat surat" : "Ketuk amplop untuk membuka surat";
+        if (isOpen) {
+          burstFrom(envelopeBtn, ["💌", "❤️", "✨"], 14);
+          setTimeout(() => letterPaper.scrollIntoView({ behavior: "smooth", block: "nearest" }), 220);
+        }
+      });
+
+      // H. Perhitungan Hari Hubungan (Zona Waktu Asia/Makassar, UTC+8)
+      const daysEl = document.getElementById("daysCount");
+      const hoursEl = document.getElementById("hoursCount");
+      const minsEl = document.getElementById("minutesCount");
+      const secsEl = document.getElementById("secondsCount");
+      const journeyMeta = document.getElementById("journeyMeta");
+      // 21 November 2026 pukul 00:00:00 WITA (+08:00)
+      const startInstantMs = new Date(`${APP_CONFIG.startDateISO}T00:00:00+08:00`).getTime();
+
+      function pad(n) { return String(n).padStart(2, "0"); }
+
+      function updateJourney() {
+        const nowMs = Date.now();
+        const diffMs = nowMs - startInstantMs;
+
+        if (diffMs < 0) {
+          const absSec = Math.floor(Math.abs(diffMs) / 1000);
+          daysEl.textContent = Math.floor(absSec / 86400);
+          hoursEl.textContent = pad(Math.floor((absSec % 86400) / 3600));
+          minsEl.textContent = pad(Math.floor((absSec % 3600) / 60));
+          secsEl.textContent = pad(absSec % 60);
+          journeyMeta.textContent = "Menghitung mundur menuju 21 November 2026 (Asia/Makassar, WITA).";
+          return;
+        }
+
+        const totalSec = Math.floor(diffMs / 1000);
+        const days = Math.floor(totalSec / 86400);
+        daysEl.textContent = String(days);
+        hoursEl.textContent = pad(Math.floor((totalSec % 86400) / 3600));
+        minsEl.textContent = pad(Math.floor((totalSec % 3600) / 60));
+        secsEl.textContent = pad(totalSec % 60);
+        journeyMeta.textContent = `Dihitung otomatis sejak 21 November 2026 (zona waktu ${APP_CONFIG.timezone}, WITA).`;
+      }
+
+      updateJourney();
+      window.setInterval(updateJourney, 1000);
+
+      // I. Mini Game
+      let qIdx = 0;
+      const quizPlayArea = document.getElementById("quizPlayArea");
+      const quizDone = document.getElementById("quizDone");
+      const quizStep = document.getElementById("quizStep");
+      const quizFill = document.getElementById("quizFill");
+      const quizQuestion = document.getElementById("quizQuestion");
+      const quizOptions = document.getElementById("quizOptions");
+      const quizReply = document.getElementById("quizReply");
+      const quizNextBtn = document.getElementById("quizNextBtn");
+
+      function renderQuiz() {
+        const item = QUIZ_ITEMS[qIdx];
+        quizStep.textContent = `Pertanyaan ${qIdx + 1} / ${QUIZ_ITEMS.length}`;
+        quizFill.style.width = `${Math.round((qIdx / QUIZ_ITEMS.length) * 100)}%`;
+        quizQuestion.textContent = item.q;
+        quizReply.hidden = true;
+        quizNextBtn.hidden = true;
+        quizOptions.innerHTML = "";
+
+        item.options.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt";
+          btn.textContent = opt.text;
+          btn.addEventListener("click", () => {
+            quizOptions.querySelectorAll(".quiz-opt").forEach((b) => {
+              b.disabled = true;
+              b.classList.remove("chosen");
+            });
+            btn.classList.add("chosen");
+            quizReply.textContent = opt.reply;
+            quizReply.hidden = false;
+            quizNextBtn.textContent = qIdx === QUIZ_ITEMS.length - 1 ? "Lihat Penutup Kuis" : "Pertanyaan Berikutnya";
+            quizNextBtn.hidden = false;
+            burstFrom(btn, ["❤️", "✨"], 8);
+          });
+          quizOptions.appendChild(btn);
+        });
+      }
+
+      quizNextBtn.addEventListener("click", () => {
+        qIdx++;
+        if (qIdx < QUIZ_ITEMS.length) {
+          renderQuiz();
+        } else {
+          quizFill.style.width = "100%";
+          quizPlayArea.hidden = true;
+          quizDone.hidden = false;
+        }
+      });
+
+      document.getElementById("quizRestartBtn").addEventListener("click", () => {
+        qIdx = 0;
+        quizDone.hidden = true;
+        quizPlayArea.hidden = false;
+        renderQuiz();
+      });
+
+      renderQuiz();
+
+      // J. Tombol Kejutan (22 pesan acak tanpa pengulangan)
+      let surpriseDeck = shuffle(SURPRISE_MESSAGES);
+      let surpriseShown = 0;
+      const surpriseBtn = document.getElementById("surpriseBtn");
+      const surpriseCard = document.getElementById("surpriseCard");
+      const surpriseText = document.getElementById("surpriseText");
+      const surpriseCounter = document.getElementById("surpriseCounter");
+
+      surpriseBtn.addEventListener("click", () => {
+        if (surpriseDeck.length === 0) {
+          surpriseDeck = shuffle(SURPRISE_MESSAGES);
+          surpriseShown = 0;
+        }
+        const msg = surpriseDeck.pop();
+        surpriseShown++;
+        surpriseText.textContent = msg;
+        surpriseCounter.textContent = `Kejutan ${surpriseShown} dari ${SURPRISE_MESSAGES.length}`;
+        surpriseCard.hidden = false;
+        burstFrom(surpriseBtn, ["🎁", "❤️", "✨", "🌸"], 12);
+      });
+    });
+  </script>
+</body>
+</html>
