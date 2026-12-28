@@ -1,0 +1,32 @@
+name: Auto Unzip Upload
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil isi repository
+        uses: actions/checkout@v4
+
+      - name: Ekstrak ZIP dan timpa file lama
+        run: |
+          if [ -f "koleksi-bucin-kategori-ready.zip" ]; then
+            unzip -o koleksi-bucin-kategori-ready.zip
+            rm koleksi-bucin-kategori-ready.zip
+          else
+            echo "File koleksi-bucin-kategori-ready.zip tidak ditemukan."
+            exit 1
+          fi
+
+      - name: Simpan hasil ekstrak ke repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Otomatis ekstrak koleksi-bucin-kategori-ready.zip" || echo "Tidak ada perubahan"
+          git push
