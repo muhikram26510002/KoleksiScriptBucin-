@@ -1,0 +1,174 @@
+:root {
+  --bg: #24101a;
+  --bg-soft: #361726;
+  --cream: #fdf6ec;
+  --cream-dim: #e7d6c7;
+  --gold: #e5b887;
+  --rose: #df728f;
+  --line: rgba(253, 246, 236, 0.16);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: var(--cream);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(223, 114, 143, 0.25), transparent 44%),
+    radial-gradient(circle at 82% 88%, rgba(229, 184, 135, 0.2), transparent 48%),
+    linear-gradient(160deg, #1f0d16 0%, #311422 55%, #1c0c14 100%);
+  line-height: 1.6;
+}
+
+.back-pill {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: 14px;
+  z-index: 20;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(253, 246, 236, 0.12);
+  border: 1px solid var(--line);
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+}
+
+.shell {
+  width: min(100%, 660px);
+  margin: 0 auto;
+  padding: 72px 18px 64px;
+}
+
+.top { text-align: center; margin-bottom: 24px; }
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+h1 {
+  margin: 0 0 10px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  line-height: 1.12;
+}
+.lead { margin: 0; color: var(--cream-dim); font-size: 0.96rem; }
+
+.mood-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.mood-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--cream-dim);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mood-btn.active {
+  background: var(--gold);
+  color: #24101a;
+  border-color: var(--gold);
+}
+
+.quote-card {
+  padding: 34px 24px 28px;
+  border-radius: 26px;
+  background: rgba(253, 246, 236, 0.07);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(223, 114, 143, 0.22);
+  color: #ffd3df;
+}
+blockquote {
+  margin: 22px 0 12px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.42rem, 5vw, 1.9rem);
+  line-height: 1.45;
+  min-height: 112px;
+}
+.signature { margin: 0 0 22px; color: var(--gold); font-size: 0.9rem; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn.primary { background: linear-gradient(135deg, #e5b887, #df728f); color: #24101a; }
+.btn.ghost { background: rgba(253, 246, 236, 0.1); color: var(--cream); border: 1px solid var(--line); }
+.feedback { min-height: 20px; margin: 12px 0 0; font-size: 0.84rem; color: var(--gold); }
+
+.favorites {
+  margin-top: 28px;
+  padding: 22px;
+  border-radius: 22px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--line);
+}
+.fav-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.fav-head h2 { margin: 0; font-size: 1rem; }
+.text-btn {
+  background: none;
+  border: none;
+  color: var(--cream-dim);
+  text-decoration: underline;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.fav-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+.fav-list li {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(253, 246, 236, 0.06);
+  font-size: 0.92rem;
+  color: var(--cream);
+}
+.empty { margin: 12px 0 0; font-size: 0.88rem; color: var(--cream-dim); }
+
+.foot { margin-top: 26px; text-align: center; }
+.wa-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #0e2c18;
+  font-weight: 800;
+  text-decoration: none;
+}

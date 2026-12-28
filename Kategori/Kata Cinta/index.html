@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kata Cinta — Jurnal Malam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="back-pill" href="../index.html">&larr; Koleksi</a>
+  <main class="shell">
+    <header class="top">
+      <p class="eyebrow">Jurnal Malam untuk <span data-partner>Kamu</span></p>
+      <h1>Kata Cinta yang Tidak Sempat Aku Ucapkan</h1>
+      <p class="lead">Pilih suasana hatimu sekarang, lalu simpan kalimat yang paling pas di hati.</p>
+    </header>
+
+    <div class="mood-bar" role="tablist" aria-label="Pilih suasana kata">
+      <button type="button" class="mood-btn active" data-mood="semua">Semua</button>
+      <button type="button" class="mood-btn" data-mood="tenang">Tenang</button>
+      <button type="button" class="mood-btn" data-mood="kangen">Kangen</button>
+      <button type="button" class="mood-btn" data-mood="receh">Receh</button>
+    </div>
+
+    <article class="quote-card" aria-live="polite">
+      <span class="badge" id="moodBadge">Tenang</span>
+      <blockquote id="quoteText">Memuat kalimat...</blockquote>
+      <p class="signature">&mdash; dari <span data-sender>Aku</span></p>
+      <div class="actions">
+        <button type="button" class="btn primary" id="nextBtn">Ganti Kalimat</button>
+        <button type="button" class="btn ghost" id="favBtn">Simpan Favorit</button>
+        <button type="button" class="btn ghost" id="copyBtn">Salin</button>
+      </div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+    </article>
+
+    <section class="favorites" aria-label="Kalimat favorit tersimpan">
+      <div class="fav-head">
+        <h2>Kalimat Favoritmu (<span id="favCount">0</span>)</h2>
+        <button type="button" class="text-btn" id="clearFavBtn">Hapus semua</button>
+      </div>
+      <ul id="favList" class="fav-list"></ul>
+      <p class="empty" id="favEmpty">Belum ada yang disimpan. Tekan "Simpan Favorit" pada kalimat yang kamu suka.</p>
+    </section>
+
+    <footer class="foot">
+      <a class="wa-btn" data-wa-link data-wa-msg="Aku baru baca jurnal Kata Cinta dari kamu, suka banget!">Balas via WhatsApp</a>
+    </footer>
+  </main>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
