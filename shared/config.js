@@ -12,11 +12,11 @@
  */
 
 export const DEFAULT_CONFIG = {
-  partnerName: "Kamu",
-  senderName: "Aku",
+  partnerName: "Rini 2651003",
+  senderName: "Muh Ikram 2651002",
   whatsappNumber: "6282214442021",
   whatsappMessage: "Haiii, aku sudah buka website buatan kamu. Lucu banget!",
-  anniversaryDate: "2025-02-14", // Format: YYYY-MM-DD
+  anniversaryDate: "2026-11-11", // Format: YYYY-MM-DD
   coupleTagline: "Tempat kecil buat menyimpan alasan kenapa aku selalu kangen.",
   photos: [
     {
