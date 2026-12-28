@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Anniversary — Hitung Waktu Kita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="back-pill" href="../index.html">&larr; Koleksi</a>
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">Perayaan Waktu Kita</p>
+      <h1><span data-sender>Aku</span> &amp; <span data-partner>Kamu</span></h1>
+      <p class="since">Dimulai sejak <strong id="startDateLabel">-</strong></p>
+    </header>
+
+    <section class="counter-grid" aria-label="Durasi bersama">
+      <div class="unit"><span id="days">0</span><small>Hari</small></div>
+      <div class="unit"><span id="hours">00</span><small>Jam</small></div>
+      <div class="unit"><span id="minutes">00</span><small>Menit</small></div>
+      <div class="unit"><span id="seconds">00</span><small>Detik</small></div>
+    </section>
+
+    <section class="milestone-card">
+      <h2 id="milestoneTitle">Perjalanan Kecil Berikutnya</h2>
+      <p id="milestoneDesc">Menghitung hari menuju tanggal spesial berikutnya...</p>
+      <div class="date-editor">
+        <label for="annivInput">Ubah tanggal jadian:</label>
+        <input type="date" id="annivInput" />
+        <button type="button" id="saveDateBtn">Terapkan</button>
+      </div>
+    </section>
+
+    <section class="timeline" aria-label="Jejak kenangan">
+      <h2>Beberapa Titik yang Ingin Aku Simpan</h2>
+      <ol>
+        <li>
+          <span class="dot"></span>
+          <div>
+            <h3>Hari Pertama Ngobrol Nyambung</h3>
+            <p>Awalnya cuma percakapan singkat, tapi sejak hari itu rasanya selalu ada alasan buat balik buka chat.</p>
+          </div>
+        </li>
+        <li>
+          <span class="dot"></span>
+          <div>
+            <h3>Saat Mulai Saling Mengerti</h3>
+            <p>Belajar sabar waktu sama-sama capek dan sadar bahwa mengobrol pelan lebih baik daripada diam lama.</p>
+          </div>
+        </li>
+        <li>
+          <span class="dot"></span>
+          <div>
+            <h3>Hari Ini &amp; Selanjutnya</h3>
+            <p>Terima kasih sudah bertahan sejauh ini. Semoga daftar cerita baik kita terus bertambah.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <footer class="foot">
+      <a class="wa-btn" data-wa-link data-wa-msg="Selamat anniversary! Aku baru lihat hitungan waktu kita di website.">Kirim Ucapan ke WhatsApp</a>
+    </footer>
+  </main>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
