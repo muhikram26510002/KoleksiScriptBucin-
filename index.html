@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff0f5" />
+  <title>Koleksi Website Bucin — 8 Hadiah Kecil untuk Kamu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff7fa;
+      --surface: rgba(255, 255, 255, 0.86);
+      --ink: #3c2132;
+      --muted: #705064;
+      --accent: #d94676;
+      --accent-soft: #ffe3ed;
+      --lavender: #ede4ff;
+      --line: rgba(217, 70, 118, 0.16);
+      --radius: 24px;
+      --shadow: 0 18px 42px rgba(155, 58, 99, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 198, 219, 0.65), transparent 40%),
+        radial-gradient(circle at 90% 14%, rgba(220, 200, 255, 0.65), transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(255, 228, 238, 0.8), transparent 48%),
+        var(--bg);
+      min-height: 100dvh;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(100%, 1040px);
+      margin: 0 auto;
+      padding: 36px 18px 72px;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 16px 0 32px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-soft), var(--lavender));
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 14px 0 10px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 56ch;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Panel personalisasi */
+    .personalize-card {
+      margin: 26px auto 34px;
+      padding: 22px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid #fff;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .personalize-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .personalize-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 900px) {
+      .form-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    label.field input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.94rem;
+    }
+
+    label.field input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(217, 70, 118, 0.14);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:active { transform: scale(0.96); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f46b9a, #cf3c6c);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(207, 60, 108, 0.28);
+    }
+
+    .btn-soft {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #25d366, #1ca64f);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(28, 166, 79, 0.25);
+    }
+
+    .status-note {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Katalog 8 Website */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 960px) {
+      .grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .site-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid #fff;
+      box-shadow: 0 12px 30px rgba(155, 58, 99, 0.09);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .site-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(155, 58, 99, 0.16);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+      background: var(--card-bg, var(--accent-soft));
+    }
+
+    .card-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .site-card h3 {
+      margin: 4px 0 8px;
+      font-size: 1.08rem;
+      line-height: 1.3;
+    }
+
+    .site-card p {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .card-cta {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer .hand {
+      font-family: "Caveat", cursive;
+      font-size: 1.4rem;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <span class="hero-label">8 Tema Dalam Satu Repository</span>
+      <h1>Koleksi Website Bucin</h1>
+      <p>
+        Hai, <strong data-partner>Kamu</strong>. Di bawah ini ada delapan halaman kecil yang dibuat oleh <strong data-sender>Aku</strong>, masing-masing dengan suasana dan interaksi yang berbeda.
+      </p>
+    </header>
+
+    <section class="personalize-card" aria-label="Pengaturan personalisasi">
+      <div class="personalize-head">
+        <h2>Personalisasi Cepat (Otomatis Tersimpan di Browser)</h2>
+        <span class="status-note" id="saveStatus" aria-live="polite"></span>
+      </div>
+      <form id="configForm">
+        <div class="form-grid">
+          <label class="field">
+            Nama Pasangan
+            <input type="text" id="inputPartner" placeholder="Contoh: Rina" required />
+          </label>
+          <label class="field">
+            Nama Pengirim
+            <input type="text" id="inputSender" placeholder="Contoh: Ikram" required />
+          </label>
+          <label class="field">
+            Nomor WhatsApp (awalan 62)
+            <input type="tel" id="inputWa" placeholder="6282214442021" required />
+          </label>
+          <label class="field">
+            Tanggal Jadian
+            <input type="date" id="inputDate" required />
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Simpan Personalisasi</button>
+          <button type="button" class="btn btn-soft" id="copyShareBtn">Salin Link Personal</button>
+          <button type="button" class="btn btn-soft" id="resetBtn">Reset Default</button>
+          <a class="btn btn-wa" data-wa-link href="https://wa.me/6282214442021">Chat di WhatsApp</a>
+        </div>
+      </form>
+    </section>
+
+    <main class="grid" aria-label="Daftar 8 website bucin">
+      <a class="site-card" href="./01-website-romantis/" style="--card-bg:#ffe0ec;">
+        <div>
+          <div class="card-icon">💖</div>
+          <span class="card-num">Tema 01</span>
+          <h3>Website Romantis</h3>
+          <p>Halaman penuh animasi hati, 38 kalimat manis, mode jahil, amplop rahasia, mini game, dan musik box.</p>
+        </div>
+        <span class="card-cta">Buka halaman &rarr;</span>
+      </a>
+
+      <a class="site-card" href="./02-kata-cinta/" style="--card-bg:#f5e1e8;">
+        <div>
+          <div class="card-icon">🍷</div>
+          <span class="card-num">Tema 02</span>
+          <h3>Kata Cinta</h3>
+          <p>Jurnal malam bernuansa burgundy dan krem dengan generator kata, filter mood, dan tombol favorit.</p>
+        </div>
+        <span class="card-cta">Buka halaman &rarr;</span>
+      </a>
+
+      <a class="site-card" href="./03-ucapan-pagi/" style="--card-bg:#ffedd8;">
+        <div>
+          <div class="card-icon">☀️</div>
+          <span class="card-num">Tema 03</span>
+          <h3>Ucapan Pagi</h3>
+          <p>Kartu penyemangat cerah yang otomatis menyesuaikan sapaan pagi, siang, sore, atau malam plus pengingat harian.</p>
+        </div>
+        <span class="card-cta">Buka halaman &rarr;</span>
+      </a>
+
+      <a class="site-card" href="./04-anniversary/" style="--card-bg:#f7e5dc;">
+        <div>
+          <div class="card-icon">⏳</div>
+          <span class="card-num">Tema 04</span>
+          <h3>Anniversary</h3>
+          <p>Penghitung waktu real-time sejak tanggal jadian beserta garis waktu kenangan yang mudah ditambah.</p>
+        </div>
+        <span class="card-cta">Buka halaman &rarr;</span>
+      </a>
+
+      <a class="site-card" href="./05-surprise/" style="--card-bg:#f3e2ff;">
+        <div>
+          <div class="card-icon">🎁</div>
+          <span class="card-num">Tema 05</span>
+          <h3>Surprise Box</h3>
+          <p>Empat kotak kado misteri dengan ledakan confetti dan voucher lucu yang bisa langsung diklaim lewat WhatsApp.</p>
+        </div>
+        <span class="card-cta">Buka halaman &rarr;</span>
+      </a>
+
+      <a class="site-card" href="./06-tebak-tebakan/" style="--card-bg:#e2f6ef;">
+        <div>
+          <div class="card-icon">🧩</div>
+          <span class="card-num">Tema 06</span>
+          <h3>Tebak-Tebakan</h3>
+          <p>Kuis ringan 7 pertanyaan seputar cinta dengan skor otomatis, komentar jahil, dan ringkasan hasil.</p>
+        </div>
+        <span class="card-cta">Buka halaman &rarr;</span>
+      </a>
+
+      <a class="site-card" href="./07-love-letter/" style="--card-bg:#f6e8d5;">
+        <div>
+          <div class="card-icon">✉️</div>
+          <span class="card-num">Tema 07</span>
+          <h3>Love Letter</h3>
+          <p>Surat klasik di atas kertas perkamen dengan segel lilin interaktif dan efek ketikan bertahap.</p>
+        </div>
+        <span class="card-cta">Buka halaman &rarr;</span>
+      </a>
+
+      <a class="site-card" href="./08-album-kenangan/" style="--card-bg:#e7efe8;">
+        <div>
+          <div class="card-icon">📸</div>
+          <span class="card-num">Tema 08</span>
+          <h3>Album Kenangan</h3>
+          <p>Galeri polaroid responsif dengan lightbox dan fitur tambah foto langsung dari galeri HP.</p>
+        </div>
+        <span class="card-cta">Buka halaman &rarr;</span>
+      </a>
+    </main>
+
+    <footer>
+      <p class="hand">Untuk yang paling sering dicari di layar HP</p>
+      <p>Dibuat tanpa framework atau database, siap tayang di GitHub Pages.</p>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { loadConfig, saveConfig, resetConfig, hydratePersonalization, spawnBurst } from "./shared/personalize.js";
+
+    const form = document.getElementById("configForm");
+    const status = document.getElementById("saveStatus");
+    const inputPartner = document.getElementById("inputPartner");
+    const inputSender = document.getElementById("inputSender");
+    const inputWa = document.getElementById("inputWa");
+    const inputDate = document.getElementById("inputDate");
+    const copyShareBtn = document.getElementById("copyShareBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function fillForm(cfg) {
+      inputPartner.value = cfg.partnerName;
+      inputSender.value = cfg.senderName;
+      inputWa.value = cfg.whatsappNumber;
+      inputDate.value = cfg.anniversaryDate;
+      hydratePersonalization(cfg);
+    }
+
+    function showStatus(msg) {
+      status.textContent = msg;
+      setTimeout(() => {
+        if (status.textContent === msg) status.textContent = "";
+      }, 2800);
+    }
+
+    fillForm(loadConfig());
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const updated = saveConfig({
+        partnerName: inputPartner.value.trim() || "Kamu",
+        senderName: inputSender.value.trim() || "Aku",
+        whatsappNumber: inputWa.value.replace(/\D/g, "") || "6282214442021",
+        anniversaryDate: inputDate.value || "2025-02-14"
+      });
+      hydratePersonalization(updated);
+      showStatus("Tersimpan. Semua tema siap memakai data baru.");
+      spawnBurst(e.submitter);
+    });
+
+    copyShareBtn.addEventListener("click", async () => {
+      const cfg = loadConfig();
+      const url = new URL(window.location.href);
+      url.searchParams.set("to", cfg.partnerName);
+      url.searchParams.set("from", cfg.senderName);
+      url.searchParams.set("wa", cfg.whatsappNumber);
+      url.searchParams.set("date", cfg.anniversaryDate);
+      try {
+        await navigator.clipboard.writeText(url.toString());
+        showStatus("Link personal berhasil disalin.");
+      } catch {
+        showStatus("Gagal menyalin otomatis. Salin dari bilah alamat browser.");
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      fillForm(resetConfig());
+      showStatus("Kembali ke pengaturan awal.");
+    });
+  </script>
+</body>
+</html>
